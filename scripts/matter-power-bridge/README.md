@@ -20,6 +20,7 @@ A Berry script for [Tasmota](https://tasmota.github.io/) that bridges a **Matter
 - The host must have Wake-on-LAN enabled in its BIOS/firmware settings
 - For remote shutdown out of the box: the target host must be a Windows PC running [Remote Shutdown Manager](https://github.com/karpach/remote-shutdown-pc), listening on port `5001` with the `/secret/shutdown` endpoint enabled (see "Adapting to other systems" below if this doesn't apply to you)
 - Tasmota's `Ping4` command must be available/enabled on the device for status polling
+- `SetOption83 1` enabled in Tasmota (required so Matter command events use the endpoint's friendly name instead of its numeric ID `ep<x>`)
 
 ---
 
@@ -30,6 +31,7 @@ A Berry script for [Tasmota](https://tasmota.github.io/) that bridges a **Matter
 2. Add a Matter virtual device in Tasmota:
    - Go to **Configuration → Matter** and add a new virtual device (as v.Relay).
    - Note the device name (e.g. `PC`).
+   - Enable friendly name matching for Matter events by running `SetOption83 1` in the Tasmota **Console** (otherwise Tasmota emits events using `ep<x>` instead of `mtr_device_name`).
 
 3. On the target host, install and configure [Remote Shutdown Manager](https://github.com/karpach/remote-shutdown-pc) with a secret code, and make sure port `5001` is reachable from your Tasmota device.
 
